@@ -32,4 +32,4 @@ ______________________________
 
 - [Sophia Elia](https://sophiasage.github.io/)
 - [Sophie Rehberg](https://www.sophie-rehberg.de/)
-- [Andrés R. Vindas Meléndez](https://math.berkeley.edu/~vindas/index.html)
+- [Andrés R. Vindas Meléndez](https://math.hmc.edu/arvm/)

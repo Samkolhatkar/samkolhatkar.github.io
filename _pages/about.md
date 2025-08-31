@@ -8,11 +8,13 @@ redirect_from:
   - /about.html
 ---
 
-Hi!
+
+Hello!
+
+I am currently working as an AI ML Engineer at Springer Nature ([SNTPS Pune](https://www.springernature.com/)). Previously, I worked as a  Research Associate at [Oneirix Labs](https://www.oneirix.com/) in Pune, India.
+
 
 **Contact:** kolhatkarsampada (at) gmail (dot) com 
-
-I am currently working as a Research Associate at [Oneirix Labs](https://www.oneirix.com/) in Pune, India.
 
 -----------------
 
