@@ -8,6 +8,7 @@ author_profile: true
 **Conferences/Workshops**
 --------
 
+- [Summer School: LeanLang for Programming](https://east.emergence.ai/summerschool-july2026.html). IISc Bangalore, In-person, 06-10 July 2026
 - [FPSAC - Formal Power Series and Algebraic Combinatorics](http://math.iisc.ac.in/fpsac2022/). IISc Bangalore, In-person, 18-22 July 2022
 - [Minicourse on Convex Geometry](https://www.mis.mpg.de/calendar/conferences/2021/congeo21.html), MPI Leipzig (Hybrid/Online), July 2021
 - [(Polytop)ics: Recent advances on polytopes](https://www.mis.mpg.de/calendar/conferences/2021/polytopics2021/), MPI Leipzig (Online), April 2021
