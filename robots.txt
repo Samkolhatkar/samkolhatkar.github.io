@@ -1,0 +1,5 @@
+User-agent: *
+# Temporary: old Jekyll files, remove this line when _old_folder/ is deleted
+Disallow: /_old_folder/
+
+Sitemap: https://samkolhatkar.github.io/sitemap.xml
