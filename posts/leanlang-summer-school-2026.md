@@ -80,6 +80,6 @@ The workshop left me with both practical insights and broader questions about th
     - [Pranav Ramesh, Day 1](https://pranavramesh2003.github.io/articles/LeanLang_Day1.html)
     - [Pranav Ramesh, Day 2](https://pranavramesh2003.github.io/articles/LeanLang_Day2.html)
     - [Pranav Ramesh, Days 3–5](https://pranavramesh2003.github.io/articles/LeanLang_Days3-5.html)
-    - [LeanLang Summer School (methaphur)](https://methaphur.github.io/blogs/leanlang-summer-school/)
+    - [LeanLang Summer School (Harisankar B)](https://methaphur.github.io/blogs/leanlang-summer-school/)
 
 <small>Thank you to Springer Nature for supporting my learning and participation in the LeanLang Summer School.</small>
