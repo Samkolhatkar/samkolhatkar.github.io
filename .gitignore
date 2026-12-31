@@ -5,6 +5,6 @@ _site/
 drafts/
 blog/_drafts/
 
-# Python environment for tools/build_blog.py (if not using uv)
+# Python environment for tools/build.py (if not using uv)
 .venv/
 __pycache__/

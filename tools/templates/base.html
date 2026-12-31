@@ -2,21 +2,30 @@
 <html lang="en">
 <head>
   <!-- ================================================================
-       BLOG POST TEMPLATE, used by tools/build_blog.py.
-       Double-brace placeholders are filled in by the script. The frame (head,
-       top bar, sidebar, footer) must stay identical to the other pages:
-       when you change the menu, sidebar or footer there, change it here too.
+       SITE FRAME, used by tools/build.py for every generated page
+       (pages/*.md, blog posts, the blog list).
+
+       Edit the menu, sidebar, footer or <head> HERE, then run
+           uv run tools/build.py
+       and every page picks up the change.
+
+       HTML comments in this file are removed from the published pages.
+       To hide a menu item or link, comment it out here.
+
+       Double-brace placeholders are filled in by the script. A placeholder
+       alone on a line is removed when it is empty.
        ================================================================ -->
+{{generated_note}}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>{{page_title}}</title>
   <meta name="description" content="{{description}}">
   <meta name="author" content="Sampada Kolhatkar">
-  <link rel="canonical" href="{{url}}">
+{{head_meta}}
 
   <!-- Link previews (LinkedIn, WhatsApp, etc.) -->
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="{{og_type}}">
   <meta property="og:site_name" content="Sampada Kolhatkar">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="{{page_title}}">
@@ -32,7 +41,8 @@
   <meta name="theme-color" content="#15171c" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 
-  <!-- Devanagari font (only downloaded when Marathi text is on the page) -->
+  <!-- Devanagari fonts (only downloaded when Marathi/Sanskrit text is on the page;
+       the serif one is used for verses) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
@@ -40,15 +50,7 @@
   <link rel="stylesheet" href="/assets/style.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="/assets/main.js" defer></script>
-
-  <!-- KaTeX math: $...$ inline, $$...$$ display. Text inside class="nomath" is skipped. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.getElementById('content'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], ignoredClasses: ['nomath'], throwOnError: false});"></script>
-
-  <link rel="alternate" type="application/rss+xml" title="Sampada Kolhatkar · Blog" href="/feed.xml">
-  <meta property="article:published_time" content="{{date_iso}}">{{extra_head}}
+{{head_extra}}
 
   <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PGKZBC5QL4"></script>
@@ -76,8 +78,8 @@
   <a class="skip-link" href="#content">Skip to content</a>
 
   <!-- ================================================================
-       TOP BAR — shared by every page (the current page is highlighted
-       automatically by assets/main.js). Uncomment a line to show it.
+       TOP BAR (the current page is highlighted automatically by
+       assets/main.js). Uncomment a line to show it in the menu.
        ================================================================ -->
   <header class="masthead">
     <div class="masthead__inner">
@@ -105,7 +107,7 @@
 
   <div class="layout">
     <!-- ================================================================
-         SIDEBAR — shared by every page.
+         SIDEBAR
          ================================================================ -->
     <aside class="sidebar" aria-label="Profile">
       <div class="author">
@@ -142,25 +144,16 @@
     </aside>
 
     <!-- ================================================================
-         PAGE CONTENT — the only part that differs between pages.
+         PAGE CONTENT (from pages/*.md or posts/*)
          ================================================================ -->
-    <main id="content" class="page blog">
-      <article class="post" lang="{{lang}}">
-        <header class="post__header">
-          <h1 class="post__title">{{title}}</h1>
-{{subtitle_html}}          <p class="post__date"><time datetime="{{date_iso}}">{{date_display}}</time></p>
-        </header>
-        <div class="post__body">
-{{body}}
-        </div>
-        <footer class="post__footer"><a href="/blog/">&larr; All posts</a></footer>
-      </article>
+    <main id="content" class="{{main_class}}">
+{{content}}
     </main>
   </div>
 
   <!-- ================================================================
-       FOOTER — shared by every page. The year is updated automatically
-       by assets/main.js (the number written here is only a fallback).
+       FOOTER. The year is updated automatically by assets/main.js
+       (the number written here is only a fallback).
        ================================================================ -->
   <footer class="page__footer">
     <div class="page__footer-inner">
