@@ -647,6 +647,260 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
+   Blog: post list (/blog/) and post pages (/blog/<slug>/)
+   Layout follows laith.rastanawi.com/blog; fonts and colours are the site's.
+   Everything here is scoped to .blog / .post, so other pages are unaffected.
+   -------------------------------------------------------------------------- */
+
+.page.blog .page__title {
+  font-size: 2.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.page .blog__intro {
+  margin: 0 0 2.5rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+/* Post list: title (link) + date on one line, subtitle below */
+.page .post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page .post-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title date"
+    "subtitle subtitle";
+  gap: 0.2rem 1.5rem;
+  margin: 0 0 1.75rem;
+}
+
+.post-list__title {
+  grid-area: title;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.post-list__title:hover {
+  text-decoration: underline;
+}
+
+.post-list__date {
+  grid-area: date;
+  padding-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.page .post-list__subtitle {
+  grid-area: subtitle;
+  margin: 0;
+  color: var(--muted);
+}
+
+.page .post-list__empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+@media (max-width: 37.5em) {
+  .page .post-list > li {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "subtitle"
+      "date";
+  }
+
+  .post-list__date {
+    padding-top: 0;
+  }
+}
+
+/* Post page */
+.post {
+  max-width: 40rem;
+}
+
+.post__header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.page .post__title {
+  margin: 0 0 0.6rem;
+  color: var(--heading);
+  font-size: 2.2rem;
+  line-height: 1.15;
+}
+
+.page .post__subtitle {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.page .post__date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.post__body {
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.page .post__body p {
+  margin: 0 0 1.25em;
+}
+
+.page .post__body ul,
+.page .post__body ol {
+  margin: 0 0 1.25em;
+  padding-left: 1.5em;
+}
+
+.page .post__body li {
+  margin-bottom: 0.25em;
+}
+
+.page .post__body h2 {
+  margin: 2.2em 0 0.6em;
+  padding-bottom: 0;
+  font-size: 1.4rem;
+  border-bottom: 0;
+}
+
+.page .post__body h3 {
+  margin: 1.8em 0 0.5em;
+  font-size: 1.15rem;
+}
+
+.post__body figure {
+  margin: 2em 0;
+  text-align: center;
+}
+
+.post__body figure img {
+  border-radius: 4px;
+}
+
+.post__body figcaption {
+  margin-top: 0.5em;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.post__body table {
+  display: block;
+  overflow-x: auto;
+  margin: 0 0 1.5em;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.post__body th,
+.post__body td {
+  padding: 0.4em 0.8em;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.post__body th {
+  color: var(--heading);
+  border-bottom-width: 2px;
+}
+
+.post__body .katex-display {
+  margin: 1.25em 0;
+}
+
+/* Footnotes (Markdown [^1]) */
+.post__body .footnote-ref {
+  text-decoration: none;
+}
+
+.post__body .footnote {
+  margin-top: 3em;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.page .post__body .footnote hr {
+  margin: 0 0 1em;
+}
+
+.page .post__body .footnote p {
+  margin: 0 0 0.5em;
+}
+
+.post__body .footnote-backref {
+  text-decoration: none;
+}
+
+/* Verses (Sanskrit / Marathi poetry): centred, serif Devanagari */
+.page .post__body .verse {
+  margin: 1.75em 0;
+  font-family: "Noto Serif Devanagari", Georgia, serif;
+  font-size: 1.1em;
+  line-height: 1.9;
+  text-align: center;
+}
+
+/* Marathi posts (and their list entries): keep the site font for Latin text (Devanagari glyphs still
+   come from Noto Sans Devanagari via the font stack) */
+.post:lang(mr),
+.post :lang(mr),
+.post-list :lang(mr) {
+  font-family: var(--font-sans);
+}
+
+.post :lang(mr) :is(code, kbd, samp, pre),
+.post:lang(mr) :is(code, kbd, samp, pre) {
+  font-family: var(--font-mono);
+}
+
+.page .post__footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.post__footer a {
+  text-decoration: none;
+}
+
+.post__footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 37.5em) {
+  .page.blog .page__title,
+  .page .post__title {
+    font-size: 1.8rem;
+  }
+
+  .page .post__subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Footer
    -------------------------------------------------------------------------- */
 

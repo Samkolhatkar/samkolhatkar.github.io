@@ -1,2 +1,10 @@
 _site/
 .DS_Store
+
+# Blog: unpublished drafts and their local previews never leave this laptop
+drafts/
+blog/_drafts/
+
+# Python environment for tools/build_blog.py (if not using uv)
+.venv/
+__pycache__/

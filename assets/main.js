@@ -44,9 +44,11 @@
     return path.charAt(path.length - 1) === "/" ? path : path + "/";
   }
 
+  // exact match, or a page inside that section (e.g. /blog/<post>/ -> Blog)
   var here = normalise(window.location.pathname);
   document.querySelectorAll(".site-nav a").forEach(function (link) {
-    if (normalise(link.pathname) === here) {
+    var target = normalise(link.pathname);
+    if (target === here || (target !== "/" && here.indexOf(target) === 0)) {
       link.classList.add("active");
       link.setAttribute("aria-current", "page");
     }
