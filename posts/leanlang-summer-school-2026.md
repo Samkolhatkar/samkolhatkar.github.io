@@ -7,7 +7,7 @@ lang: en
 
 I first came across Lean through Kevin Buzzard’s writing around 2020. At the time, I was studying mathematics and just beginning my research journey in discrete geometry. I found the idea fascinating: take a proof, make its assumptions and intermediate steps precise, and have a computer check that the argument holds.
 
-The LeanLang Summer School at IISc Bengaluru, held from July 6 to 10, 2026, finally gave me an opportunity to explore Lean hands-on. It was an introduction not just to writing formal proofs, but also to the connections among mathematical proof, functional programming, and program verification. Thank you to my manager, Shalini Tiwari, and to Marc Weeber for supporting my participation, and to Thomas Sutterlin for making this part of my learning at work.
+The LeanLang Summer School at IISc Bengaluru, held from July 6 to 10, 2026, finally gave me an opportunity to explore Lean hands-on. It was an introduction not just to writing formal proofs, but also to the connections among mathematical proof, functional programming, and program verification.
 
 Professor Siddhartha Gadgil led the introductory Lean sessions and exercises. Professor Ilya Sergey introduced approaches to verifying imperative programs and distributed systems using tools developed by his research group. Across the week, lectures and programming exercises brought us back to a practical question: what would it take to establish that a program does what we need it to do?
 

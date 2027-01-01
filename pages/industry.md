@@ -4,7 +4,7 @@ page_title: Industry · Sampada Kolhatkar
 description: Work experience of Sampada Kolhatkar: AI/ML Engineer at Springer Nature and Research Associate at Oneirix Labs, Pune.
 ---
 
-## **AI ML Engineer**, Springer Nature
+## **AI Engineer**, Springer Nature
 
 *Aug 2025 onwards*
 {: .meta }
